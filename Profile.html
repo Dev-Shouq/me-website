@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - WinSR</title>
+    <link rel="stylesheet" href="styles99.css">
+	
+</head>
+<body>
+        <header>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="What are you looking for?">
+            <div class="search-icon-container">
+    <img src="search.png" alt="Search Icon">
+</div>
+               
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Profile.html"class="active">Profile</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="Chat-friend.html">Friends</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo">
+            <img src="logo.jpg" alt="WinSR Logo">
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="profile-info">
+                <img src="porfil.jpg" alt="Profile">
+                <div class="profile-details">
+    <h2 id="profile-name">Martin</h2>
+    <p id="profile-age">26 years</p>
+    <p>ID: <span id="profile-id">12345</span></p>
+	<button class="edit-btn" onclick="copyID()">Copy ID</button>
+    <button class="edit-btn" onclick="showEditForm()">Edit</button>
+    
+    <div class="edit-form" id="edit-form">
+        <input type="text" id="edit-name" placeholder="Enter name">
+        <input type="number" id="edit-age" placeholder="Enter age">
+        <button onclick="saveEdit()">Save</button>
+    </div>
+</div>
+
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <h4>6</h4>
+                    <p>Streaks</p>
+                </div>
+                <div class="stat-box">
+                    <h4>6</h4>
+                    <p>Experiments</p>
+                </div>
+                <div class="stat-box">
+                    <h4>200</h4>
+                    <p>Points</p>
+                </div>
+            </div>
+
+            <h3>Badges</h3>
+            <div class="badges">
+                <img src="win1.png" alt="Badge">
+                <img src="win2.png" alt="Badge">
+                <img src="win3.png" alt="Badge">
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('my-posts')">My Posts</button>
+                <button class="tab" onclick="switchTab('add-post')">Add Post</button>
+                <button class="tab" onclick="switchTab('favourites')">Favourites</button>
+            </div>
+
+            <div id="add-post-form">
+                <h3>Add a New Post</h3>
+                <input type="text" id="newPostTitle" placeholder="Post Title" required><br>
+                <input type="file" id="newPostImageFile" accept="image/*" required><br>
+                <button onclick="submitPost(event)">Add Post</button>
+                <button type="button" onclick="switchTab('my-posts')">Cancel</button>
+            </div>
+
+            <div id="my-posts" class="post-list">
+                </div>
+            <div id="favourites" class="post-list" style="display:none;">
+                <p>No favourite posts yet.</p>
+            </div>
+
+            <button class="load-more" onclick="loadMorePosts()">Load More</button>
+        </main>
+    </div>
+
+    <footer>
+        <div class="socials">
+            <p>Follow us</p>
+            <a href="https://www.instagram.com/"><img src="instagram-logo.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/"><img src="tiktok.png" alt="TikTok"></a>
+            <a href="https://www.snapchat.com/"><img src="snapchat.png" alt="Snapchat"></a>
+        </div>
+        <div class="links">
+            <p>Quick Links</p>
+            <p>Home | Profile | Community | Friends</p>
+        </div>
+        <div class="contact">
+            <p>Contact Us</p>
+            <img src="email.png" alt="Email">
+            <img src="whatsApp.png" alt="WhatsApp">
+        </div>
+    </footer>
+
+    <div class="copyright">
+        <p>© 2025 WinSR. All rights reserved.</p>
+    </div>
+<script>
+    const toggleDark = document.getElementById('toggleDark');
+    const body = document.body;
+    const profileIdSpan = document.getElementById('profile-id');
+    const myPostsContainer = document.getElementById('my-posts');
+    const addPostForm = document.getElementById('add-post-form');
+    const favouritesContainer = document.getElementById('favourites');
+    const loadMoreButton = document.querySelector('.load-more');
+    const tabs = document.querySelectorAll('.tab');
+
+    let posts = JSON.parse(localStorage.getItem('posts')) || [
+        { id: 1, title: "Baseball Championship", imageUrl: "Baseball.jpg", likes: 20, fav: false },
+        { id: 2, title: "Basketball Tournament", imageUrl: "basketball.jpg", likes: 11, fav: false },
+        { id: 3, title: "Volleyball Match", imageUrl: "Volleyball.jpg", likes: 15, fav: false },
+        { id: 4, title: "Tennis Final", imageUrl: "Tennis.jpg", likes: 25, fav: false }
+    ];
+
+    let displayedCount = 0;
+
+    toggleDark.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+    });
+
+    function copyID() {
+        const id = profileIdSpan.innerText;
+        navigator.clipboard.writeText(id).then(() => alert('ID Copied!'));
+    }
+
+    function switchTab(tabId) {
+        tabs.forEach(tab => tab.classList.remove('active'));
+        document.querySelector(`.tab[onclick="switchTab('${tabId}')"]`).classList.add('active');
+
+        myPostsContainer.style.display = tabId === 'my-posts' ? 'grid' : 'none';
+        addPostForm.style.display = tabId === 'add-post' ? 'block' : 'none';
+        favouritesContainer.style.display = tabId === 'favourites' ? 'grid' : 'none';
+        loadMoreButton.style.display = tabId === 'my-posts' ? 'block' : 'none';
+
+        if (tabId === 'my-posts') {
+            myPostsContainer.innerHTML = '';
+            displayedCount = 0;
+            renderPosts();
+        }
+
+        if (tabId === 'favourites') {
+            renderFavourites();
+        }
+    }
+
+    function renderPosts() {
+        const container = myPostsContainer;
+        for (let i = displayedCount; i < displayedCount + 2 && i < posts.length; i++) {
+            const post = posts[i];
+            const postDiv = document.createElement('div');
+            postDiv.classList.add('post');
+            postDiv.innerHTML = `
+                <img src="${post.imageUrl}" alt="Post">
+                <div class="post-info">
+                    <p class="desc">${post.title}</p>
+                    <div class="like">❤️ <span class="likes-count">${post.likes}</span></div>
+                    <span class="star ${post.fav ? 'filled' : ''}" onclick="toggleFavourite(${post.id})"></span>
+                    <button class="delete-btn" onclick="deletePost(${post.id})">Delete</button>
+                </div>`;
+            container.appendChild(postDiv);
+        }
+        displayedCount += 2;
+        localStorage.setItem('posts', JSON.stringify(posts));
+    }
+
+    function renderFavourites() {
+        const container = favouritesContainer;
+        container.innerHTML = '';
+        posts.filter(p => p.fav).forEach(post => {
+            const div = document.createElement('div');
+            div.classList.add('post');
+            div.innerHTML = `
+                <img src="${post.imageUrl}" alt="Post">
+                <div class="post-info">
+                    <p class="desc">${post.title}</p>
+                    <div class="like">❤️ <span class="likes-count">${post.likes}</span></div>
+                </div>`;
+            container.appendChild(div);
+        });
+    }
+
+    function toggleFavourite(id) {
+        const post = posts.find(p => p.id === id);
+        if (post) {
+            post.fav = !post.fav;
+            localStorage.setItem('posts', JSON.stringify(posts));
+            renderFavourites();
+        }
+    }
+
+    function deletePost(id) {
+        posts = posts.filter(p => p.id !== id);
+        localStorage.setItem('posts', JSON.stringify(posts));
+        displayedCount = 0;
+        myPostsContainer.innerHTML = '';
+        renderPosts();
+    }
+
+    function submitPost(event) {
+        event.preventDefault();
+        const title = document.getElementById('newPostTitle').value.trim();
+        const file = document.getElementById('newPostImageFile').files[0];
+        if (!title || !file) return alert("Please fill all fields");
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const newPost = { id: Date.now(), title, imageUrl: e.target.result, likes: 0, fav: false };
+            posts.unshift(newPost);
+            localStorage.setItem('posts', JSON.stringify(posts));
+            displayedCount = 0;
+            myPostsContainer.innerHTML = '';
+            renderPosts();
+            switchTab('my-posts');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function loadMorePosts() {
+        renderPosts();
+    }
+
+    function showEditForm() {
+        document.getElementById('edit-form').style.display = 'block';
+    }
+
+    function saveEdit() {
+        const name = document.getElementById('edit-name').value.trim();
+        const age = document.getElementById('edit-age').value.trim();
+        if (name) document.getElementById('profile-name').innerText = name;
+        if (age) document.getElementById('profile-age').innerText = `${age} years`;
+        document.getElementById('edit-form').style.display = 'none';
+    }
+
+    // Initial Load
+    window.onload = function () {
+        switchTab('my-posts'); // Set active tab
+    };
+	// بوستات وهمية تظهر كأنها من مستخدمين آخرين
+const fakeFavourites = [
+    { id: 'f1', title: "Runner of the Year", imageUrl: "runner.jpg", likes: 132 },
+    { id: 'f2', title: "Team Spirit Award", imageUrl: "team.jpg", likes: 87 },
+    { id: 'f3', title: "Best Goal 2024", imageUrl: "goal.jpg", likes: 204 }
+];
+function renderFavourites() {
+    const container = document.getElementById('favourites');
+    container.innerHTML = '';
+
+    const fakeFavourites = [
+        {
+            userName: "Sara",
+            imageUrl: "post1.jpg",
+            title: "Workout 💪",
+            likes: 52,
+            isFav: false
+        },
+        {
+            userName: "Ali",
+            imageUrl: "post2.jpg",
+            title: "Morning run 🏃‍♂️",
+            likes: 34,
+            isFav: false
+        }
+    ];
+
+     fakeFavourites.forEach((post, index) => {
+        const div = document.createElement('div');
+        div.classList.add('post');
+        div.innerHTML = `
+            <div class="post-header">
+                <span class="user-name">${post.userName}</span>
+            </div>
+            <img src="${post.imageUrl}" alt="Post" class="post-image">
+            <div class="post-info">
+                <p class="desc">${post.title}</p>
+                <div class="actions">
+                    <button class="like-btn" data-index="${index}">❤️ <span class="likes-count">${post.likes}</span></button>
+                    <button class="fav-btn" data-index="${index}">⭐</button>
+                </div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    // تفعيل أزرار اللايك
+    container.querySelectorAll('.like-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const i = btn.getAttribute('data-index');
+            fakeFavourites[i].likes++;
+            btn.querySelector('.likes-count').textContent = fakeFavourites[i].likes;
+        });
+    });
+
+    // تفعيل زر المفضلة
+    container.querySelectorAll('.fav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const i = btn.getAttribute('data-index');
+            fakeFavourites[i].isFav = !fakeFavourites[i].isFav;
+            btn.classList.toggle('active', fakeFavourites[i].isFav);
+        });
+    });
+}
+const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+    if (isDarkMode) {
+        document.body.classList.add('dark-mode');
+    }
+
+    // إضافة مستمع الحدث لزر الوضع الليلي
+    document.getElementById('toggleDarkMode').addEventListener('click', toggleDarkMode);
+
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        // حفظ حالة الوضع الليلي
+        if (document.body.classList.contains('dark-mode')) {
+            localStorage.setItem('darkMode', 'enabled');
+        } else {
+            localStorage.setItem('darkMode', 'disabled');
+        }
+    }
+</script>
+</body>
+</html>

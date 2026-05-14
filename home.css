@@ -1,0 +1,235 @@
+/* ---------------------------------- Base Styles ---------------------------------- */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #208494;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------- Header ---------------------------------- */
+header {
+  background-color: #fff;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  justify-content: space-between;
+  /* لا تستخدمي direction: rtl */
+}
+
+/* التحكم في ترتيب العناصر */
+.logo {
+  order: 1; /* اللوقو في اليسار */
+}
+
+nav {
+  order: 2; /* القوائم في النص */
+}
+
+.search-container {
+  order: 3; /* البحث في اليمين */
+  margin-left: 80px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+.search-icon-container img {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+
+}
+
+.search-icon-container img {
+  cursor: pointer;
+  padding: 8px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+}
+
+.search-input {
+  position: absolute;
+  right: 0;
+  width: 0;
+  opacity: 0;
+  padding: 10px 40px 10px 15px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+.search-container:hover .search-input {
+  width: 200px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Navigation */
+header nav {
+  display: flex;
+  margin: 0 50px;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+header nav ul li {
+  margin: 0 15px;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #208494;
+  font-weight: bold;
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+header nav ul li a.active {
+  color: white;
+  background-color: #208494;
+}
+
+header nav ul li a:hover {
+  color: white;
+  background-color: #186a78;
+}
+
+/* ---------------------------------- Hero Section ---------------------------------- */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 40px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+  text-align: left;
+  margin-right: 30px;
+}
+
+.hero-content h1 {
+  font-size: 2.5em;
+  color: #208494;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.signup-button {
+  background-color: #208494;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 90px;
+}
+
+.signup-button:hover {
+  background-color: #186a78;
+}
+
+.hero-image {
+  flex: 1;
+  text-align: right;
+  transform: translateX(-20px);
+}
+
+.hero-image img {
+  max-width: 700px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* ---------------------------------- About Us Section ---------------------------------- */
+.about-us {
+  background-color: #fff;
+  padding: 50px 40px;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.about-us h2 {
+  font-size: 2.5em;
+  color: #208494;
+  margin-bottom: 30px;
+}
+
+/* ---------------------------------- Footer ---------------------------------- */
+.footer-section {
+  background-color: #f0f0f0;
+  padding: 40px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  color: #000;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  color: #000;
+}
+
+.quick-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quick-links ul li {
+  margin-bottom: 10px;
+}
+
+.quick-links ul li a {
+  text-decoration: none;
+  color: #000;
+}
+
+.follow-us .social-icons img,
+.contact-us .contact-icons img {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* ---------------------------------- Copyright ---------------------------------- */
+.copyright {
+  background-color: #000;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 0.8em;
+  margin-top: 0;
+}
+
+

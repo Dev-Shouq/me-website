@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Sign Up</title>
+  <link rel="stylesheet" href="Login Page.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Left section with characters -->
+  <div class="left">
+  <div class="character-container">
+    <img src="iimg.png" alt="Characters" class="character-image">
+
+    <!-- 👧 عيون البنت -->
+    <div class="face-features girl-eyes">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+    <!-- 👦 عيون الولد -->
+    <div class="face-features boy-eyes">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+  </div>
+</div>
+
+  <!-- Right section with form -->
+  <div class="right">
+
+    <button class="back-home" onclick="window.location.href='index.html'">Back to Home</button>
+    <div class="form-wrapper" id="formWrapper">
+      <!-- Login Form -->
+      <div class="form-box login-form">
+        <h2>Welcome back!</h2>
+        <input type="email" placeholder="Email" />
+		<div class="error-message" id="emailError"></div>
+        <div class="password-container">
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <span class="toggle-password" onclick="togglePassword()" id="toggleBtn">Show</span>
+  </div>
+
+		<div class="error-message" id="passwordError"></div>
+        <button id="loginBtn">Log In</button>
+        <button class="google-btn">
+          <a href="https://accounts.google.com/" 
+		  target="_blank" rel="noopener noreferrer">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20">
+        Log in with Google
+    </button>
+</a>
+        </button>
+        <div class="toggle">
+          Don't have an account? <a onclick="flip()">Sign Up</a>
+        </div>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div class="form-box signup-form">
+        <h2>Create Account</h2>
+        <input type="text" placeholder="Full Name" />
+        <input type="email" placeholder="Email" />
+        <input type="password" placeholder="Password" />
+        <button id="loginBtn">Sign Up</button>
+        <div class="toggle">
+          Already have an account? <a onclick="flip()">Log In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function flip() {
+    document.getElementById('formWrapper').classList.toggle('flip');
+  }
+
+  // 👁️ حركة العيون حسب الماوس
+  const allEyes = document.querySelectorAll('.eye');
+
+  document.addEventListener('mousemove', (e) => {
+    allEyes.forEach((eye) => {
+      const pupil = eye.querySelector('.pupil');
+      const rect = eye.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const deltaX = e.clientX - centerX;
+      const deltaY = e.clientY - centerY;
+
+      const angle = Math.atan2(deltaY, deltaX);
+      const radius = 6;
+
+      pupil.style.left = `${8 + Math.cos(angle) * radius}px`;
+      pupil.style.top = `${8 + Math.sin(angle) * radius}px`;
+    });
+  });
+
+  // 🗄️ التعامل مع LocalStorage
+  const loginButton = document.querySelector('.login-form button');
+  const signupButton = document.querySelector('.signup-form button');
+  const googleLoginButton = document.querySelector('.login-form .google-btn');
+
+  loginButton.addEventListener('click', () => {
+    const emailInput = document.querySelector('.login-form input[type="email"]');
+    const passwordInput = document.querySelector('.login-form input[type="password"]');
+
+    if (emailInput.value.trim() === '' || passwordInput.value.trim() === '') {
+      alert('Please enter both email and password to log in.');
+      return;
+    }
+
+    localStorage.setItem('userEmail', emailInput.value);
+    window.location.href = 'Profile.html';
+  });
+
+  signupButton.addEventListener('click', () => {
+    const nameInput = document.querySelector('.signup-form input[type="text"]');
+    const emailInput = document.querySelector('.signup-form input[type="email"]');
+    const passwordInput = document.querySelector('.signup-form input[type="password"]');
+
+    if (nameInput.value.trim() === '' || emailInput.value.trim() === '' || passwordInput.value.trim() === '') {
+      alert('Please fill in all fields to sign up.');
+      return;
+    }
+
+    localStorage.setItem('userEmail', emailInput.value);
+    window.location.href = 'Profile.html';
+  });
+
+  googleLoginButton.addEventListener('click', () => {
+    // تسجيل دخول قوقل بدون تحقق لأنه تسجيل تلقائي
+    window.location.href = 'Profile.html';
+  });
+
+  // تعبئة الإيميل تلقائي إذا موجود
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedEmail = localStorage.getItem('userEmail');
+    if (savedEmail) {
+      const emailInputs = document.querySelectorAll('input[type="email"]');
+      emailInputs.forEach(input => input.value = savedEmail);
+    }
+  });
+   function togglePassword() {
+    var passwordInput = document.getElementById('loginPassword');
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+    } else {
+      passwordInput.type = "password";
+    }
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', function(e) {
+  e.preventDefault();
+
+  var emailInput = document.querySelector('.login-form input[type="email"]');
+  var passwordInput = document.getElementById('loginPassword');
+  var passwordError = document.getElementById('passwordError');
+
+  if (emailInput.value.trim() === "" || passwordInput.value.trim() === "") {
+    passwordError.textContent = "الرجاء كتابة البريد وكلمة المرور.";
+  } else {
+    passwordError.textContent = "";
+    localStorage.setItem('userEmail', emailInput.value);
+    window.location.href = 'Profile.html';
+  }
+});
+ 
+  const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+if (isDarkMode) {
+    document.body.classList.add('dark-mode');
+}
+
+// إضافة مستمع الحدث لزر الوضع الليلي
+document.getElementById('toggleDarkMode').addEventListener('click', toggleDarkMode);
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    // حفظ حالة الوضع الليلي
+    if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('darkMode', 'enabled');
+    } else {
+        localStorage.setItem('darkMode', 'disabled');
+    }
+}
+ function togglePassword() {
+      const passwordInput = document.getElementById("loginPassword");
+      const toggleBtn = document.getElementById("toggleBtn");
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleBtn.textContent = "Hide";
+      } else {
+        passwordInput.type = "password";
+        toggleBtn.textContent = "Show";
+      }
+    }
+</script>
+</body>
+</html>

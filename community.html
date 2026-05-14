@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WinSR - Community</title>
+  <link rel="stylesheet" href="main.css" />
+	
+    <style>
+	
+/* Section Achievements */
+.achievements-section {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.achievements-section h2 {
+    font-size: 2em;
+    color: #208494;
+    margin-bottom: 30px;
+}
+
+.achievements {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px 0;
+    margin-top: 20px;
+}
+
+.achievement-box {
+    width: 180px;
+    height: 70px;
+    background-color: #fff;
+    color: #208494;
+    border-radius: 50px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 10px;
+}
+
+.achievement-box {
+    background-color: #fff;
+    color: #208494;
+}
+
+.achievement-box.highlight {
+    background-color: #FF974D;
+    color: #fff;
+}
+
+
+
+.achievement-box .profile-icon {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+}
+
+.achievement-box .profile-icon img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin: 0;
+}
+
+.achievement-box .top-right-icons {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.achievement-box .top-right-icons img {
+    width: 30px;
+    margin-left: 8px;
+}
+
+.achievement-box h3 {
+    color: inherit;
+    font-size: 1.1em;
+    margin: 0;
+    order: 2;
+}
+
+.achievement-box .stars {
+    display: flex;
+    justify-content: center;
+    order: 3;
+}
+
+.star-emoji {
+    font-size: 18px;
+    margin: 0 5px;
+}
+
+
+		
+		
+		/* ---------------------------------- Base Styles ---------------------------------- */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #208494;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------- Header ---------------------------------- */
+header {
+  background-color: #fff;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  justify-content: space-between;
+  /* لا تستخدمي direction: rtl */
+}
+
+/* التحكم في ترتيب العناصر */
+.logo {
+  order: 1; /* اللوقو في اليسار */
+}
+
+nav {
+  order: 2; /* القوائم في النص */
+}
+
+.search-container {
+  order: 3; /* البحث في اليمين */
+  margin-left: 80px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+.search-icon-container img {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+
+}
+
+.search-icon-container img {
+  cursor: pointer;
+  padding: 8px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+}
+
+.search-input {
+  position: absolute;
+  right: 0;
+  width: 0;
+  opacity: 0;
+  padding: 10px 40px 10px 15px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+.search-container:hover .search-input {
+  width: 200px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Navigation */
+header nav {
+  display: flex;
+  margin: 0 50px;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+header nav ul li {
+  margin: 0 15px;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #208494;
+  font-weight: bold;
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+header nav ul li a.active {
+  color: white;
+  background-color: #208494;
+}
+
+header nav ul li a:hover {
+  color: white;
+  background-color: #186a78;
+}
+
+
+
+
+   
+</style>
+   
+</head>
+<body>
+
+       <header>
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="What are you looking for?">
+      <div class="search-icon-container">
+        <img src="search.png" alt="Search Icon">
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="community.html" class="active">Community</a></li>
+        <li><a href="Chat-friend.html">Friends</a></li>
+      </ul>
+    </nav>
+
+    <div class="logo">
+      <img src="logo.png" alt="WinSR Logo">
+    </div>
+  </header>
+    <section class="achievements-section">
+        <h2>Achievements</h2>
+        <div class="achievements">
+            <div class="achievement-box highlight">
+    <div class="profile-icon">
+        <img src="sara.png" alt="Sara">
+    </div>
+    <div class="top-right-icons">
+        <img src="fire.png" alt="Fire">
+    </div>
+    <h3>Sara</h3>
+    <div class="stars">
+        <span class="star-emoji">⭐</span>
+        <span class="star-emoji">⭐</span>
+        <span class="star-emoji">⭐</span>
+        <span class="star-emoji">⭐</span>
+    </div>
+</div>
+
+
+            <div class="achievement-box rose">
+                <div class="profile-icon">
+                    <img src="remas.png" alt="Reamas">
+                </div>
+                <div class="top-right-icons">
+                    <img src="star.png" alt="Star">
+                </div>
+                <h3>Remas</h3>
+                <div class="stars">
+                    <span class="star-emoji">⭐</span>
+                    <span class="star-emoji">⭐</span>
+                    <span class="star-emoji">⭐</span>
+                </div>
+            </div>
+
+            <div class="achievement-box alex">
+                <div class="profile-icon">
+                    <img src="ahmed.png" alt="Ahmed">
+                </div>
+                <h3>Ahmed</h3>
+                <div class="stars">
+                    <span class="star-emoji">⭐</span>
+                    <span class="star-emoji">⭐</span>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- User Accomplishment Section -->
+<section class="user-accomplishment-section">
+  <h2 style="text-align: center; color: #208494;">User Accomplishment</h2>
+  <div class="accomplishments" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 20px;">
+    
+    <!-- Sara Card -->
+    <div class="accomplishment-card" style="background: #fff; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; padding: 20px; position: relative;">
+      <img src="sara.png" alt="Sara Profile" style="width: 60px; height: 60px; border-radius: 50%; position: absolute; top: -30px; left: 20px; border: 3px solid white;">
+      <div style="margin-top: 40px;">
+        <h3 style="color: #208494;">Sara <small style="color: #777;">2h ago</small></h3>
+        <p>This week I remember to be quiet and care for my plants. I developed a deep importance of nurturing.</p>
+        <img src="garden1.png" alt="Sara Activity" style="width: 50%; border-radius: 10px; margin-top: 10px;">
+        <!-- Like icon -->
+        <div style="display: flex; align-items: center; margin-top: 10px; color: #e74c3c; font-weight: bold;">
+          ❤️ <span style="margin-left: 5px;">12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Remas Card -->
+    <div class="accomplishment-card" style="background: #fff; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; padding: 20px; position: relative;">
+      <img src="remas.png" alt="Remas Profile" style="width: 60px; height: 60px; border-radius: 50%; position: absolute; top: -30px; left: 20px; border: 3px solid white;">
+      <div style="margin-top: 40px;">
+        <h3 style="color: #208494;">Remas <small style="color: #777;">5h ago</small></h3>
+        <p>This week, I started reading much less media. I feel more present with myself and others!</p>
+        <img src="read.png" alt="Remas Activity" style="width: 70%; border-radius: 10px; margin-top: 10px;">
+        <!-- Like icon -->
+        <div style="display: flex; align-items: center; margin-top: 10px; color: #e74c3c; font-weight: bold;">
+          ❤️ <span style="margin-left: 5px;">8</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Activity for the Week -->
+<section class="activity-week-section" style="padding: 40px 20px;">
+  <h2 style="text-align: center; color: #208494;">Activity for this week</h2>
+  
+  <div style="background: #f5f5f5; border-radius: 20px; padding: 30px; max-width: 1000px; margin: 30px auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+
+    <!-- Left side: profile + text -->
+    <div style="flex: 1; min-width: 250px;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <img src="shouq.png" alt="Shouq Profile" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+        <div>
+          <strong style="color: #000; font-size: 18px;">Shouq (Admin)</strong><br>
+          <small style="color: #888; font-size: 13px;">1 Day ago</small>
+        </div>
+      </div>
+      <p style="margin-top: 15px; line-height: 1.6;">
+        <strong>This week Challenge:</strong> Wake up early and watch the sunrise at least once.<br>
+        Take a photo or write down how it made you feel.
+      </p>
+      <p style="color: #DAA520; font-weight: bold; font-size: 16px;">⭐ 5 Points</p>
+    </div>
+
+    <!-- Right side: activity image -->
+    <div style="flex: 1; text-align: right; min-width: 250px;">
+      <img src="sunrise.png" alt="Sunrise" style="max-width: 100%; max-height: 200px; border-radius: 15px;">
+    </div>
+
+  </div>
+</section>
+
+
+ <section class="explore-section" style="padding: 40px 20px;">
+    <h2 style="text-align: center; color: #208494;">Explore</h2>
+    <div class="swiper exploreSwiper" style="margin-top: 30px;">
+        <div class="swiper-wrapper">
+
+           
+
+
+            <!-- Slide -->
+           <div class="swiper-slide" style="display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, auto); gap: 20px; justify-content: center;">
+
+    <!-- Card 1 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 10px; height: 170px; position: relative;">
+
+  <!-- جهة الكلام (يسار) -->
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="ahmed.png" alt="Ahmed" style="width: 40px; height: 40px; border-radius: 50%;">
+      <div>
+        <strong>Ahmed</strong><br>
+        <small>2h ago</small>
+      </div>
+    </div>
+    <p style="margin-top: 10px; margin-bottom: 0;">Today I won a basketball championship.</p>
+  </div>
+
+  <!-- جهة الصورة (يمين) -->
+  <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+    <img src="basketball.png" style="max-width: 100%; max-height: 150px; object-fit: contain;">
+  </div>
+
+  <!-- اللايك أقصى اليمين تحت -->
+  <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 12</div>
+</div>
+
+
+
+
+
+    <!-- Card 2 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+
+    <!-- جهة الكلام (نصف المربع) -->
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="khalid.png" alt="Khalid" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Khalid</strong><br>
+                <small>3h ago</small>
+            </div>
+        </div>
+        <p style="margin: 0;">Today I challenged myself and went for a 500m run.</p>
+    </div>
+
+    <!-- جهة الصورة (نصف المربع الآخر) -->
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <img src="run.png" style="max-width: 100%; max-height: 150px; object-fit: contain;">
+    </div>
+
+    <!-- اللايك في أقصى اليمين تحت -->
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 9</div>
+
+</div>
+
+
+    <!-- Card 3 -->
+  <!-- Card 1 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="hamd.png" alt="Hamd" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Hamd</strong><br>
+                <small>1h ago</small>
+            </div>
+        </div>
+        <p style="margin: 0;">I won a baseball game today.</p>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <img src="baseball.png" style="max-width: 100%; max-height: 150px; object-fit: contain;">
+    </div>
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 15</div>
+</div>
+
+<!-- Card 2 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="Haruno.png" alt="Haruno" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Haruno</strong><br>
+                <small>3 min ago</small>
+            </div>
+        </div>
+        <p id="text" style="margin: 0;">日本の伝統料理を学び、試してみました。自分の好きな料理である卵と麺を使った親子丼を作ってみたんです。とても美味しかったです。</p>
+        <button id="translateButton" style="font-size: 12px; background-color: transparent; border: none; color: black; cursor: pointer;">Translate</button>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <video src="Oyakodon.mp4" style="max-width: 100%; max-height: 180px; border-radius:15px; object-fit: contain;" muted autoplay loop></video>
+    </div>
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 5</div>
+</div>
+
+<script>
+    document.getElementById('translateButton').addEventListener('click', function() {
+        var textElement = document.getElementById('text');
+        textElement.textContent = "I learned Japanese traditional cooking and tried it. I made my favorite dish, Oyakodon, which uses eggs and noodles. It was really delicious.";
+    });
+</script>
+
+
+<!-- Card 3 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="fares.png" alt="Fares" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Fares</strong><br>
+                <small>3h ago</small>
+            </div>
+        </div>
+        <p style="margin: 0;">I committed to continuing to work out at the gym this month (bodybuilders I'm coming).</p>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <img src="gym.gif" style="max-width: 100%; max-height: 140px; object-fit: contain;">
+    </div>
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 13</div>
+</div>
+
+<!-- Card 4 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="reem.png" alt="Reem" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Reem</strong><br>
+                <small>5 min ago</small>
+            </div>
+        </div>
+        <p style="margin: 0;">This week I completed learning the basics of photography, I am very proud.</p>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <img src="photograph.png" style="max-width: 100%; max-height: 170px; object-fit: contain;">
+    </div>
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 11</div>
+</div>
+
+<!-- Card 5 -->
+
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="remas.png" alt="Remas" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Remas</strong><br>
+                <small>4h ago</small>
+            </div>
+        </div>
+        <p style="margin: 0;">Today I took a relaxing day and did yoga.</p>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <img src="yoga.jpg" style="max-width: 100%; max-height: 160px; object-fit: contain;">
+    </div>
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 20</div>
+</div>
+
+<!-- Card 6 -->
+<div style="background-color: #E6F7FA; border-radius: 20px; padding: 20px; display: flex; gap: 15px; height: 170px; position: relative;">
+    <div style="flex: 1; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="majid.png" alt="Majid" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div>
+                <strong>Majid</strong><br>
+                <small>15 min ago</small>
+            </div>
+        </div>
+        <p style="margin: 0;">Today I attended an online course and learned sign language. It was a wonderful experience. I will continue learning it until I master all the words.</p>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <img src="course.png" style="max-width: 100%; max-height: 160px; object-fit: contain;">
+    </div>
+    <div style="position: absolute; bottom: 10px; right: 20px;">❤️ 9</div>
+</div>
+
+
+
+
+</body>
+</html>

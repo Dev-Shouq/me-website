@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Friends</title>
+  <link rel="stylesheet" href="Chat-friend.css">
+</head>
+<body>
+<div class="container">
+  <div class="sidebar">
+    <div class="navigation">
+    <a href="index.html">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home" />
+        <span>Home</span>
+    </a>
+    <a href="Profile.html">
+        <img src="Profile.png" alt="Profile" />
+        <span>Profile</span>
+    </a>
+    <a href="community.html">
+        <img src="community.png" alt="Community" />
+        <span>Community</span>
+    </a>
+</div>
+	
+    <div class="profile-section">
+            <img src="porfil.jpg" alt="me">
+            <button onclick="window.location.href='Login Page.html'">Logout</button>
+        </div>
+  </div>
+
+  <div class="friend-list">
+    <div class="search-bar">
+      <input type="text" placeholder="Search..." oninput="searchFriends()" id="searchInput">
+      <button onclick="toggleForm()">New</button>
+    </div>
+    <!-- النموذج لإضافة صديق سيظهر عند الضغط على "جديد" -->
+    <div class="form-popup" id="formPopup" style="display: none;">
+      <input type="text" id="friendID" placeholder="Enter ID (e.g. 1234)">
+      <button onclick="addFriend()">Add</button>
+    </div>
+    <div id="friendContainer">
+      <div class="friend" onclick="selectFriend('Sara')">
+        <img src="img1.jpg" />
+        <span>Sara</span>
+      </div>
+      <div class="friend" onclick="selectFriend('Ali')">
+        <img src="img2.jpg" />
+        <span>Ali</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-section">
+    <div class="chat-header">
+      <span id="chatWith">Chat</span>
+      <button onclick="toggleDarkMode()">🌓</button>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Type message..." onkeydown="handleKey(event)">
+      <button onclick="toggleEmojiPicker()">😊</button>
+      <button onclick="sendMessage()">➤</button>
+	  
+      <label for="fileUpload" style="cursor: pointer;">
+        <img src="imgicon.png" alt="file-upload" width="24" height="24" />
+      </label>
+      <input type="file" id="fileUpload" onchange="uploadFile(event)">
+    </div>
+    <div id="emojiPicker">
+      <span onclick="insertEmoji('😊')">😊</span>
+      <span onclick="insertEmoji('😂')">😂</span>
+      <span onclick="insertEmoji('❤️')">❤️</span>
+      <span onclick="insertEmoji('😍')">😍</span>
+      <span onclick="insertEmoji('👍')">👍</span>
+      <span onclick="insertEmoji('😢')">😢</span>
+      <span onclick="insertEmoji('🔥')">🔥</span>
+      <span onclick="insertEmoji('🎉')">🎉</span>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const friendsList = JSON.parse(localStorage.getItem('friendsList')) || [];
+  friendsList.forEach(friend => {
+    const friendDiv = document.createElement("div");
+    friendDiv.className = "friend";
+    friendDiv.innerHTML = `
+      <img src="${friend.image}" />
+      <span>${friend.name}</span>
+      <button class="remove-friend" onclick="removeFriend('${friend.name}')">×</button>
+    `;
+    // إضافة مستمع الحدث على الصديق لتمكين المحادثة عند النقر عليه
+    friendDiv.addEventListener("click", function() {
+      selectFriend(friend.name);
+    });
+    document.getElementById("friendContainer").appendChild(friendDiv);
+  });
+});
+
+let currentFriend = "";
+
+function toggleDarkMode() {
+  document.body.classList.toggle("dark-mode");
+}
+
+const allowedIDs = {
+
+  "1234": { name: "Reem", image: "img4.jpg" },
+  "4444": { name: "Noura", image: "img5.jpg" },
+  "5555": { name: "Zaid", image: "img6.jpg" }
+};
+
+let addedFriends = new Set();
+
+function toggleForm() {
+  const popup = document.getElementById("formPopup");
+  popup.style.display = popup.style.display === "block" ? "none" : "block";
+}
+
+function addFriend() {
+  const id = document.getElementById("friendID").value.trim();
+
+  if (!id) {
+    alert("Please enter a Friend ID");
+    return;
+  }
+
+  if (!allowedIDs[id]) {
+    alert("Invalid ID ❌");
+    return;
+  }
+
+  const friend = allowedIDs[id];
+
+  if (addedFriends.has(friend.name)) {
+    alert("This friend has already been added ✅");
+    document.getElementById("formPopup").style.display = "none";
+    document.getElementById("friendID").value = "";
+    return;
+  }
+
+  // حفظ الصديق في localStorage
+  const friendsList = JSON.parse(localStorage.getItem('friendsList')) || [];
+  friendsList.push(friend);
+  localStorage.setItem('friendsList', JSON.stringify(friendsList));
+
+  // إنشاء عنصر الصديق
+  const friendDiv = document.createElement("div");
+  friendDiv.className = "friend new-friend";
+  friendDiv.innerHTML = `
+    <img src="${friend.image}" />
+    <span>${friend.name}</span>
+    <button class="remove-friend" onclick="removeFriend('${friend.name}')">×</button>
+  `;
+
+  // إضافة مستمع الحدث على الصديق الجديد لتمكين بدء المحادثة
+  friendDiv.addEventListener("click", function() {
+    selectFriend(friend.name);
+  });
+
+  document.getElementById("friendContainer").appendChild(friendDiv);
+
+  // إضافة الصديق إلى مجموعة الأصدقاء المضافة
+  addedFriends.add(friend.name);
+
+  // إغلاق النموذج وإعادة تعيين المدخلات
+  document.getElementById("formPopup").style.display = "none";
+  document.getElementById("friendID").value = "";
+}
+
+function removeFriend(friendName) {
+  // حذف الصديق من localStorage
+  const friendsList = JSON.parse(localStorage.getItem('friendsList')) || [];
+  const updatedFriendsList = friendsList.filter(friend => friend.name !== friendName);
+  localStorage.setItem('friendsList', JSON.stringify(updatedFriendsList));
+
+  // حذف الصديق من الواجهة
+  const friends = document.querySelectorAll(".friend");
+  friends.forEach(friend => {
+    if (friend.innerText.includes(friendName)) {
+      friend.remove();
+    }
+  });
+
+  // إزالة الصديق من مجموعة الأصدقاء المضافة
+  addedFriends.delete(friendName);
+}
+
+function selectFriend(friendName) {
+  currentFriend = friendName;
+  document.getElementById("chatWith").innerText = "Chat with " + friendName;
+  loadMessages();
+}
+
+function saveMessage(friend, msg) {
+  const key = "chat_" + friend;
+  const messages = JSON.parse(localStorage.getItem(key)) || [];
+  messages.push(msg);
+  localStorage.setItem(key, JSON.stringify(messages));
+}
+
+function sendMessage() {
+  const input = document.getElementById("messageInput");
+  const message = input.value.trim();
+
+  if (message && currentFriend) {
+    const msg = {
+      sender: "you",
+      content: message
+    };
+
+    saveMessage(currentFriend, msg);  // حفظ الرسالة إلى localStorage
+    loadMessages();  // تحميل الرسائل
+    input.value = "";  // مسح حقل الإدخال
+  }
+}
+
+function uploadFile(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const msg = {
+        sender: "you",
+        content: `<img src="${e.target.result}" alt="File" style="max-width: 100px; max-height: 100px;"/>`
+      };
+      saveMessage(currentFriend, msg);
+      loadMessages();
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function loadMessages() {
+  const container = document.getElementById("messages");
+  container.innerHTML = "";
+
+  if (!currentFriend) return;
+
+  const key = "chat_" + currentFriend;
+  const messages = JSON.parse(localStorage.getItem(key)) || [];
+
+  messages.forEach(msg => {
+    const div = document.createElement("div");
+    div.className = "message " + (msg.sender === "you" ? "you" : "other");
+    div.innerHTML = msg.content;
+    container.appendChild(div);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function insertEmoji(emoji) {
+  const input = document.getElementById("messageInput");
+  input.value += emoji;
+  input.focus();
+  document.getElementById("emojiPicker").style.display = "none";
+}
+
+function handleKey(e) {
+  if (e.key === "Enter") sendMessage();
+}
+
+function searchFriends() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const friends = document.querySelectorAll(".friend");
+
+  friends.forEach(f => {
+    const name = f.innerText.toLowerCase();
+    f.style.display = name.includes(input) ? "flex" : "none";
+  });
+}
+
+function toggleEmojiPicker() {
+  const picker = document.getElementById("emojiPicker");
+  picker.style.display = picker.style.display === "flex" ? "none" : "flex";
+}
+
+
+</script>
+</body>
+</html>
+

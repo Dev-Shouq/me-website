@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-bg: #1e1e1e;
+  --text-dark-mode: #f1f1f1;
+  --light-bg: #ffffff;
+  --text-light: #111;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--light-bg);
+  color: var(--text-light);
+}
+
+body.dark-mode {
+  background: var(--dark-bg);
+  color: var(--text-dark-mode);
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.left {
+  flex: 0.7;
+  background: #dcdcdc;
+  position: relative;
+}
+
+.left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.right {
+  flex: 1;
+  background: var(--light-bg);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1200px;
+  flex-direction: column;
+}
+
+body.dark-mode .right {
+  background: var(--dark-bg);
+  color: var(--text-dark-mode);
+}
+
+.top-buttons {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 30px;
+}
+
+#toggleDarkMode {
+  background-color: #208494;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+    .back-home {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: #208494;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      width: auto;
+      height: auto;
+    }
+
+.form-wrapper {
+  width: 100%;
+  max-width: 350px;
+  height: 420px;
+  transform-style: preserve-3d;
+  position: relative;
+  transition: transform 0.8s ease-in-out;
+}
+
+.form-box {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(32, 132, 148, 0.15);
+  padding: 30px;
+  backface-visibility: hidden;
+  border: 1px solid #20849433;
+}
+
+body.dark-mode .form-box {
+  background: #2a2a2a;
+  color: var(--text-dark-mode);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+  border: 1px solid #555;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+body.dark-mode input {
+  background: #444;
+  border: 1px solid #666;
+  color: var(--text-dark-mode);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #208494;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: 0 0 10px rgba(32, 132, 148, 0.3);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(32, 132, 148, 0.6);
+}
+
+.google-btn {
+  background: #f2f2f2;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  gap: 8px;
+}
+
+body.dark-mode .google-btn {
+  background: #555;
+  color: #eee;
+}
+
+.toggle {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.toggle a {
+  color: #208494;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.login-form {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.signup-form {
+  transform: rotateY(180deg);
+}
+
+.form-wrapper.flip {
+  transform: rotateY(180deg);
+}
+
+/* 👁️ إعدادات العيون */
+.character-container {
+  position: relative;
+  width: 100%;
+  max-width: 630px; /* حد أقصى حسب حجم الصورة الأصلي */
+  margin: auto;
+}
+
+.character-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.face-features {
+  position: absolute;
+  display: flex;
+  z-index: 10;
+}
+
+.girl-eyes {
+  top: 35.9%;
+  left: 75.5%;
+  gap: 28px;
+  transform: translate(-50%, -50%);
+}
+
+.boy-eyes {
+  top: 44.9%;
+  left: 37.1%;
+  gap: 36px;
+  transform: translate(-50%, -50%);
+}
+
+.eye {
+  width: 30px;
+  height: 30px;
+  background: white;
+  border: 2px solid #333;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.pupil {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  background: #000;
+  border-radius: 50%;
+  transition: 0.1s;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.password-container {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+}
+
+.password-container input {
+  width: 100%;
+  padding: 10px 60px 10px 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #000;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 14px;
+  color: #000;
+  opacity: 0.7;
+  user-select: none;
+}

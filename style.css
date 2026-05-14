@@ -1,0 +1,168 @@
+/* style.css */
+
+/* Base */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #208494;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  background-color: #fff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo img {
+  max-height: 50px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #208494;
+  font-weight: bold;
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a.active {
+  color: white;
+  background-color: #208494;
+}
+
+nav ul li a:hover {
+  color: white;
+  background-color: #186a78;
+}
+
+.search-icon svg {
+  fill: #000;
+}
+
+.swiper-pagination {
+    position: relative !important; /* عشان يكون مكان النقاط تحت السلايدر */
+    margin-top: 20px; /* مسافة بين السلايدر والنقاط */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swiper-pagination-bullet {
+    width: 16px; /* عرض المستطيل البيضاوي */
+    height: 8px; /* ارتفاع المستطيل البيضاوي */
+    display: inline-block;
+    border-radius: 8px; /* عشان يصير شكله بيضاوي */
+    background: #ECF7F9; /* لون النقاط غير النشطة */
+    opacity: 1;
+    margin: 0 5px; /* مسافة بين النقاط */
+    cursor: pointer;
+}
+
+.swiper-pagination-bullet-active {
+    background: #28657C; /* لون النقطة النشطة (في السلايدر الأول) */
+}
+
+/* لون مختلف للنقطة النشطة إذا كان السلايدر الثاني نشط */
+.swiper-slide-active + .swiper-slide .swiper-pagination-bullet-active,
+.swiper-slide-active ~ .swiper-slide .swiper-pagination-bullet-active {
+    background: #76B8D1; /* لون النقطة النشطة في السلايدر الثاني أو أي سلايدر آخر غير الأول */
+}  <footer class="footer-section">
+        <div class="follow-us">
+            <h3>Follow us</h3>
+            <div class="social-icons">
+                <a href="#"><img src="insta.png" alt="Instagram"></a>
+                <a href="#"><img src="tik.png" alt="TikTok"></a>
+                <a href="#"><img src="snap.png" alt="Snapchat"></a>
+            </div>
+        </div>
+
+        <div class="quick-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Friends</a></li>
+            </ul>
+        </div>
+
+        <div class="contact-us">
+            <h3>Contact Us</h3>
+            <div class="contact-icons">
+                <a href="#"><img src="mail.png" alt="Email"></a>
+                <a href="#"><img src="whats.png" alt="WhatsApp"></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="copyright">
+        <p>© 2025 WinSR All Rights Reserved</p>
+    </div>
+
+</body>;
+}
+
+
+/* Footer */
+.footer-section {
+  background-color: #f0f0f0;
+  padding: 40px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  color: #000;
+}
+
+footer h3 {
+  margin-bottom: 15px;
+  color: #000;
+}
+
+.follow-us .social-icons img,
+.contact-us .contact-icons img {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.quick-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quick-links ul li {
+  margin-bottom: 10px;
+}
+
+.quick-links ul li a {
+  text-decoration: none;
+  color: #000;
+}
+
+.copyright {
+  background-color: #000;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 0.8em;
+  margin-top: 0;
+}
